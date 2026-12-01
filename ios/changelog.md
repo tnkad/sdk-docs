@@ -4,7 +4,7 @@ description: 하이브리드(V4) 오퍼월 SDK(iOS) 버전별 변경 사항입�
 
 # 릴리스 노트
 
-패키지: `TnkPpiHyb` (SPM · CocoaPods) · 설치 방법은 [1. 설치](install.md)를 참고하세요.
+패키지: `TnkPpiHyb` (SPM, CocoaPods 는 1.0.9 까지) · 설치 방법은 [1. 설치](install.md)를 참고하세요.
 
 - 배포 저장소 · 버전별 바이너리: [tnkad/ios-ppi-hyb-sdk — Releases](https://github.com/tnkad/ios-ppi-hyb-sdk/releases)
 - 연동 샘플 (SPM · CocoaPods 예제 각 1개): [tnkad/ios-ppi-hyb-sample](https://github.com/tnkad/ios-ppi-hyb-sample)
@@ -12,6 +12,12 @@ description: 하이브리드(V4) 오퍼월 SDK(iOS) 버전별 변경 사항입�
 과거 버전의 권장 사항은 당시 기준입니다. 현재 사용법은 각 기능 페이지를 따라 주세요.
 
 ---
+
+## 1.0.10 — 2026-12-01
+
+- 전체 화면으로 연 오퍼월(`openOfferwall(from:)`)의 화면이 화면 네 변 끝까지 그려집니다. 가로 화면에서는 좌우와 하단 홈 인디케이터 영역까지 오퍼월 배경이 이어지며, 버튼과 글자는 기기 안전 영역 안쪽에 배치됩니다. 화면 안에 삽입한 `TnkOfferwallView` 는 달라진 것이 없습니다. 연동 코드 변경은 필요 없습니다 — [4. 오퍼월 띄우기](offerwall.md)
+- 적립 가능 포인트 조회(`getTotalPoint` · `getAdvertiseTotalPoint` · `getProductTotalPoint`)가 TNK 서버 응답 한 번을 최대 약 20초까지 기다립니다(이전 약 10초). 서버 응답이 늦을 때 조회가 실패하거나, `getTotalPoint` 가 일반 광고 포인트가 빠진 합계를 정상으로 돌려주던 경우가 줄어듭니다. 대신 서버가 늦으면 콜백이 그만큼 늦게 올 수 있으니(`getTotalPoint` 는 더 걸릴 수 있음) 결과를 기다리느라 화면을 막지 말고, 포인트 문구 없이 먼저 그린 뒤 결과가 오면 보여 주세요. 연동 코드 변경은 필요 없습니다 — [9. 적립 가능 포인트 조회](total-point.md)의 '서버 응답이 늦을 때'
+- 1.0.10 부터는 Swift Package Manager(SPM)로만 제공합니다. CocoaPods 는 1.0.9 가 마지막 버전입니다 — [1. 설치](install.md)
 
 ## 1.0.9 — 2026-11-26
 

@@ -32,7 +32,7 @@ iOS 앱에 오퍼월을 처음 붙이는 모든 개발사에게 필요합니다(
 |------|-----|
 | 최소 지원 | **iOS 15.0** |
 | 호출 언어 | Swift |
-| 배포 형태 | xcframework (Swift Package Manager · CocoaPods) |
+| 배포 형태 | xcframework (Swift Package Manager, CocoaPods 는 1.0.9 까지) |
 
 자세한 요구사항은 [1. 설치](install.md)를 보세요.
 
@@ -51,7 +51,7 @@ https://github.com/tnkad/ios-ppi-hyb-sdk
 ```
 
 Dependency Rule 은 **Up to Next Major Version** 으로 두고 버전 칸에는 [릴리스 노트](changelog.md)의 최신 버전을 입력합니다. 그러면 1.x 의 최신 버전을 받습니다. 추가할 타깃은 앱 타깃을 선택합니다.
-CocoaPods 로 설치하는 방법은 [1. 설치](install.md)를 보세요.
+CocoaPods 는 1.0.9 까지만 받을 수 있습니다. 자세한 내용은 [1. 설치](install.md)를 보세요.
 
 **안 하면:** SDK 를 가져오지 못해 `import TnkPpiHyb` 가 되지 않고, 빌드가 실패합니다.
 
@@ -229,7 +229,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 | 문서 | 내용 |
 |------|------|
-| [1. 설치](install.md) | SPM · CocoaPods, 빌드 요구사항, App Store 개인정보 항목 |
+| [1. 설치](install.md) | SPM (CocoaPods 는 1.0.9 까지), 빌드 요구사항, App Store 개인정보 항목 |
 | [2. Info.plist 설정](plist.md) | ATT · 사진/카메라 권한 문구, 앱 ID |
 | [3. 초기화](initialize.md) | 초기화 순서, 사용자 식별값, ATT 동의 |
 | [4. 오퍼월 띄우기](offerwall.md) | 전체 화면으로 열기 / 화면 안에 넣기 |

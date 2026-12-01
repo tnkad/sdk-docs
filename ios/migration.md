@@ -63,7 +63,7 @@ Swift Package Manager 로 설치하는 경우입니다. Xcode 에서는 **File �
  // Package.swift 를 직접 쓰는 경우
  dependencies: [
 -    .package(url: "https://github.com/tnkfactory/tnk-rwd2-spm.git", from: "5.94.0")
-+    .package(url: "https://github.com/tnkad/ios-ppi-hyb-sdk", from: "1.0.9")
++    .package(url: "https://github.com/tnkad/ios-ppi-hyb-sdk", from: "1.0.10")
  ],
  targets: [
      .target(
@@ -75,6 +75,8 @@ Swift Package Manager 로 설치하는 경우입니다. Xcode 에서는 **File �
      )
  ]
 ```
+
+CocoaPods 로는 1.0.9 까지만 받을 수 있습니다. 새로 옮기는 앱은 위 SPM 을 권장합니다 — [1. 설치](install.md)의 'CocoaPods'
 
 CocoaPods 를 쓰는 앱은 `Podfile` 에 `TnkPpiHyb` 를 추가합니다. 이 SDK 를 SPM 과 CocoaPods 양쪽으로 함께 추가하지 마세요.
 
@@ -96,7 +98,7 @@ CocoaPods 를 쓰는 앱은 `Podfile` 에 `TnkPpiHyb` 를 추가합니다. 이 S
 
 Xcode → Target → General → **Minimum Deployments** 도 iOS 15.0 이상으로 맞춥니다.
 
-- `-` 줄의 버전 숫자는 예시입니다. 쓰고 계신 값과 달라도 같은 줄을 지우면 됩니다. `+` 줄의 `from:` 에는 최신 버전을 쓰세요. 최신 버전은 [릴리스 노트](changelog.md)에서 확인할 수 있습니다. CocoaPods 의 `'~> 1.0'` 은 1.x 의 최신 버전을 받습니다.
+- `-` 줄의 버전 숫자는 예시입니다. 쓰고 계신 값과 달라도 같은 줄을 지우면 됩니다. `+` 줄의 `from:` 에는 최신 버전을 쓰세요. 최신 버전은 [릴리스 노트](changelog.md)에서 확인할 수 있습니다. CocoaPods 의 `'~> 1.0'` 은 CocoaPods 에서 받을 수 있는 최신 버전인 1.0.9 를 받습니다.
 
 ### 패턴 2. Info.plist
 

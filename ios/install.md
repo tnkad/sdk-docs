@@ -1,5 +1,5 @@
 ---
-description: Swift Package Manager 와 CocoaPods 로 TnkPpiHyb SDK 를 설치하는 방법. iOS 15.0 이상, xcframework 바이너리 배포이며, App Store 제출 때 개발사가 작성할 개인정보 항목도 안내합니다.
+description: Swift Package Manager(SPM)로 TnkPpiHyb SDK 를 설치하는 방법과 CocoaPods(1.0.9 까지) 안내. iOS 15.0 이상, xcframework 바이너리 배포이며, App Store 제출 때 개발사가 작성할 개인정보 항목도 안내합니다.
 ---
 
 # 1. 설치
@@ -11,7 +11,7 @@ description: Swift Package Manager 와 CocoaPods 로 TnkPpiHyb SDK 를 설치하
 ## 언제 필요한가
 
 iOS 앱에 SDK 를 붙이는 모든 개발사에게 필요합니다(필수).
-SPM 과 CocoaPods 중 **한 가지만** 고르세요.
+SPM 과 CocoaPods 중 **한 가지만** 고르세요. 1.0.10 부터는 SPM 으로만 제공하므로 SPM 을 권장합니다.
 
 ---
 
@@ -48,7 +48,7 @@ https://github.com/tnkad/ios-ppi-hyb-sdk
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/tnkad/ios-ppi-hyb-sdk", from: "1.0.9")
+    .package(url: "https://github.com/tnkad/ios-ppi-hyb-sdk", from: "1.0.10")
 ],
 targets: [
     .target(
@@ -67,6 +67,8 @@ targets: [
 
 ## CocoaPods
 
+> ℹ️ CocoaPods 로는 **1.0.9 까지** 받을 수 있고, 1.0.10 부터는 SPM 으로만 제공합니다(CocoaPods 공용 저장소(trunk)가 2026-12-02 부터 읽기 전용이 됩니다). 새로 연동하는 앱은 SPM 을 사용하세요. CocoaPods 로 쓰던 앱은 그대로 1.0.9 로 동작하며, 새 버전이 필요하면 SPM 으로 옮기세요. 옮길 때는 `Podfile` 에서 `pod 'TnkPpiHyb'` 를 지우고 `pod install` 을 다시 실행한 뒤, 위 'Swift Package Manager' 절의 방법으로 추가하세요.
+
 `Podfile`
 
 ```ruby
@@ -78,7 +80,7 @@ target 'YourApp' do
 end
 ```
 
-`'~> 1.0'` 은 1.x 의 최신 버전을 받습니다.
+`'~> 1.0'` 은 CocoaPods 에서 받을 수 있는 최신 버전인 1.0.9 를 받습니다.
 
 ```sh
 pod install
@@ -86,7 +88,7 @@ open YourApp.xcworkspace     # .xcodeproj 가 아님에 주의
 ```
 
 > ⚠️ 한 앱에 SPM 과 CocoaPods 를 **함께 쓰지 마세요.** 같은 SDK 가 중복으로 들어가 빌드나 실행에서 문제가 생길 수 있습니다.
-> CocoaPods 를 쓰는 프로젝트라도 이 SDK 만 SPM 으로 추가할 수는 있습니다. 그 경우 `Podfile` 에는 `pod 'TnkPpiHyb'` 를 넣지 않습니다.
+> CocoaPods 를 쓰는 프로젝트라도 이 SDK 만 SPM 으로 추가할 수는 있습니다. 그 경우 `Podfile` 에는 `pod 'TnkPpiHyb'` 를 넣지 않습니다(위에서 CocoaPods 에서 SPM 으로 옮길 때도 마찬가지입니다).
 
 ---
 

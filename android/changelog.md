@@ -10,6 +10,11 @@ description: 하이브리드(V4) 오퍼월 SDK(Android) 버전별 변경 사항�
 
 ---
 
+## 1.0.20 — 2026-12-01
+
+- 적립 가능 포인트 조회(`getTotalPoint` · `getAdvertiseTotalPoint` · `getProductTotalPoint`)가 TNK 서버 응답 한 번을 최대 약 20초까지 기다립니다(이전 약 10초). 서버 응답이 늦을 때 조회가 실패하거나, `getTotalPoint` 가 일반 광고 포인트가 빠진 합계를 정상으로 돌려주던 경우가 줄어듭니다. 대신 서버가 늦으면 콜백이 그만큼 늦게 올 수 있으니(`getTotalPoint` 는 더 걸릴 수 있음) 결과를 기다리느라 화면을 막지 말고, 포인트 문구 없이 먼저 그린 뒤 결과가 오면 보여 주세요. 연동 코드 변경은 필요 없습니다 — [9. 적립 가능 포인트 조회](total-point.md)의 '서버 응답이 늦을 때'
+- SDK 에 들어 있는 난독화(ProGuard/R8) 규칙을 줄였습니다. 앱이 R8 을 켜면 SDK 코드도 앱 코드와 함께 줄고 최적화됩니다. 앱의 규칙이나 연동 코드를 바꿀 필요는 없습니다. 네이티브(V3) SDK 를 함께 쓰거나 V3 용 `-keep class com.tnkfactory.** { *; }` 규칙을 남겨 두면 동작은 같지만 이 효과는 없습니다 — [1. 설치](install.md)의 'ProGuard / R8'
+
 ## 1.0.19 — 2026-11-26
 
 - 적립 가능 포인트 조회(`getTotalPoint` · `getAdvertiseTotalPoint` · `getProductTotalPoint`)가 개인정보 수집 동의 전에는 TNK 서버를 호출하지 않고 `isSuccess` 가 `false`, `retCode` 가 `-3` 인 실패 결과를 돌려줍니다. 상수 `TotalPointInfo.RET_CODE_PRIVACY_NOT_AGREED` 로 구분할 수 있고, 앱은 기존 실패와 같이 포인트 문구를 숨기면 됩니다. 동의는 앱의 `setAgreePrivacy(context, true)` 또는 오퍼월의 동의 팝업으로 이뤄집니다 — [9. 적립 가능 포인트 조회](total-point.md)의 '동의 전에는 조회하지 않습니다'

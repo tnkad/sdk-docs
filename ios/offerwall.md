@@ -40,7 +40,7 @@ TnkPpiHybSdk.shared.openOfferwall(from: self)
 TnkPpiHybSdk.shared.openOfferwall(from: self, animated: false)
 ```
 
-`from` 에는 오퍼월을 띄울 화면(보통 `self`)을 넘깁니다. 오퍼월이 앱 화면 위에 전체 화면으로 열리고, 사용자는 상단의 닫기(X) 버튼으로 닫고 앱 화면으로 돌아옵니다.
+`from` 에는 오퍼월을 띄울 화면(보통 `self`)을 넘깁니다. 오퍼월이 앱 화면 위에 전체 화면으로 열리고, 사용자는 상단의 닫기(X) 버튼으로 닫고 앱 화면으로 돌아옵니다. (iOS SDK 1.0.10 이상) 전체 화면 오퍼월은 화면 네 변 끝까지 그려지며, 버튼과 글자는 기기 안전 영역 안쪽에 배치됩니다.
 
 오퍼월 안에 이전 화면(광고 상세 등)이 있으면 화면 왼쪽 가장자리를 밀어 되돌아갈 수 있습니다.
 
@@ -247,6 +247,8 @@ TnkPpiHybSdk.shared.openOfferwall(from: self, extraParams: ["theme": "light"])  
 <figure><img src="../assets/common/compare-light-dark.png" alt="왼쪽은 라이트 테마, 오른쪽은 다크 테마의 오퍼월 첫 화면" width="600"><figcaption><p>기기 설정(또는 theme 값)에 따라 오퍼월이 라이트·다크로 보입니다.</p></figcaption></figure>
 
 (iOS SDK 1.0.4 이상) 전체 화면으로 열면 SDK 가 상태바 글자색과 하단 홈 인디케이터 영역의 색까지 오퍼월 화면에 맞춥니다.
+
+(iOS SDK 1.0.10 이상) 전체 화면으로 열면 오퍼월이 화면 끝까지 그려집니다. 가로 화면에서도 좌우와 홈 인디케이터 영역까지 오퍼월 배경이 이어지고, 버튼과 글자는 기기 안전 영역 안쪽에 배치됩니다.
 
 앱 화면 안에 넣은 경우에는 위 '상태바와 배경색'처럼 상태바를 연결해야 글자색이 배경과 겹치지 않습니다. 상태바·하단 빈 영역의 배경색은 앱 화면에서 처리합니다.
 

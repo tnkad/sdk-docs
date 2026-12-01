@@ -18,7 +18,7 @@ Android 와 iOS 는 같은 오퍼월 화면을 사용하므로 사용자가 보�
 | 플랫폼 | 최소 지원 | 배포 | 가이드 |
 |--------|----------|------|--------|
 | **Android** | Android 5.0 (API 21) | Maven (AAR) | [연동 가이드 (Android)](android/README.md) |
-| **iOS** | iOS 15.0 | SPM · CocoaPods | [연동 가이드 (iOS)](ios/README.md) |
+| **iOS** | iOS 15.0 | SPM (CocoaPods 는 1.0.9 까지) | [연동 가이드 (iOS)](ios/README.md) |
 | **Flutter** | Flutter 3.41 (Android 5.0 · iOS 15.0) | pub.dev (`tnk_ppi_hyb`) | [연동 가이드 (Flutter)](flutter/README.md) |
 
 플랫폼과 무관한 내용은 공통 문서에 있습니다.
