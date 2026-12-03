@@ -192,9 +192,8 @@ Xcode → Target → General → **Minimum Deployments** 도 iOS 15.0 이상으�
              offerwallView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
              offerwallView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
 -            offerwallView.topAnchor.constraint(equalTo: view.topAnchor),
--            offerwallView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 +            offerwallView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-+            offerwallView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+             offerwallView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
          ])
 -        offerwallView.loadData()
 +        offerwallView.onCloseRequested = { [weak self] in
@@ -211,7 +210,7 @@ Xcode → Target → General → **Minimum Deployments** 도 iOS 15.0 이상으�
  }
 ```
 
-**사용자가 보는 것:** 앱 화면의 일부(예: 탭 하나)가 오퍼월로 채워집니다. 탭 바 같은 앱 화면은 그대로 보입니다. 광고 목록은 오퍼월 화면이 직접 불러오므로 `loadData()` 같은 사전 로드 호출은 필요 없습니다. 탭 바·내비게이션 바에 가리지 않도록 오퍼월을 안전 영역에 맞춥니다.
+**사용자가 보는 것:** 앱 화면의 일부(예: 탭 하나)가 오퍼월로 채워집니다. 탭 바 같은 앱 화면은 그대로 보입니다. 광고 목록은 오퍼월 화면이 직접 불러오므로 `loadData()` 같은 사전 로드 호출은 필요 없습니다. 위쪽만 안전 영역에 맞추고 왼쪽·오른쪽·아래는 `view` 가장자리에 붙입니다. 오퍼월이 버튼과 글자를 안전 영역 안쪽에 직접 두므로 가려지지 않습니다. 이렇게 하는 이유는 [4. 오퍼월 띄우기](offerwall.md)의 'iPhone Duo 에서의 오퍼월' 항목을 보세요.
 
 <figure><img src="../assets/ios/ios-embedded-device.png" alt="앱 화면 안에 들어간 오퍼월. 위에는 앱의 상단 바, 아래에는 앱의 탭 바가 있고 그 사이에 오퍼월이 보임" width="300"><figcaption><p>앱 화면 안에 넣으면 앱의 상단 바와 탭 바 사이에 오퍼월이 표시됩니다. 이 화면은 hideHeader 를 지정해 오퍼월 헤더가 없습니다.</p></figcaption></figure>
 

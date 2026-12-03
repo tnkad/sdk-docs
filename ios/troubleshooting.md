@@ -249,6 +249,18 @@ offerwall.loadOfferwall(url)
 - **원인**: `loadOfferwall(nil)` 처럼 주소 없이 호출했습니다. iOS 는 주소를 넘기지 않으면 오퍼월이 열리지 않습니다. Android 의 `loadOfferwall()` 과 다릅니다.
 - **해결**: `loadOfferwall(buildOfferwallURL())` 처럼 SDK 가 만든 주소를 넘기세요.
 
+### 오퍼월 옆이나 아래(홈 인디케이터 자리)에 빈 띠가 생깁니다
+
+- **증상**: 접은 iPhone Duo, 가로로 돌린 아이폰, 세로 아이폰에서 오퍼월 옆(주로 오른쪽)이나 아래(홈 인디케이터 자리)에 앱 배경색 띠가 보입니다. 팝업의 어두운 배경이 그 띠를 덮지 못합니다.
+- **원인**: 오퍼월의 왼쪽·오른쪽·아래를 `safeAreaLayoutGuide` 에 붙였습니다. 접은 Duo 의 오른쪽 상태 바 줄, 가로 화면의 노치 폭, 아래 홈 인디케이터 높이만큼 오퍼월이 작아집니다.
+- **해결**: 왼쪽·오른쪽·아래 제약을 `view.leadingAnchor` / `view.trailingAnchor` / `view.bottomAnchor` 로 바꾸세요. 위쪽만 `safeAreaLayoutGuide` 그대로 둡니다. 버튼과 글자는 오퍼월이 안전 영역 안쪽에 직접 둡니다. `frame` 으로 크기를 고정했다면 Auto Layout 제약으로 바꾸거나 `viewDidLayoutSubviews` 에서 폭과 아래는 `view.bounds`, 위만 안전 영역을 빼서 다시 지정하세요 — [4. 오퍼월 띄우기](offerwall.md)의 'iPhone Duo 에서의 오퍼월' 항목
+
+```swift
+offerwall.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+offerwall.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+offerwall.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+```
+
 ### 탭을 오갈 때마다 처음부터 다시 로드됩니다
 
 - **증상**: 다른 탭에 갔다 돌아오면 오퍼월이 첫 화면부터 다시 나옵니다.

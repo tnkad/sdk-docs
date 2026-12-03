@@ -1,5 +1,5 @@
 ---
-description: 오퍼월을 전체 화면으로 열거나 앱 화면 안에 넣는 방법과 화면 설정(헤더 숨김·다크 모드)을 안내합니다. 닫기·뒤로가기·정리(cleanup)와 상태바 처리도 다룹니다.
+description: 오퍼월을 전체 화면으로 열거나 앱 화면 안에 넣는 방법과 화면 설정(헤더 숨김·다크 모드)을 안내합니다. 닫기·뒤로가기·정리(cleanup)와 상태바 처리, iPhone Duo 에서의 오퍼월도 다룹니다.
 ---
 
 # 4. 오퍼월 띄우기
@@ -70,7 +70,7 @@ final class CashbackViewController: UIViewController {
             offerwall.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             offerwall.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             offerwall.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            offerwall.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            offerwall.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
 
         // 사용자가 오퍼월의 닫기(X)를 누르면 호출됩니다. (예: 첫 번째 탭으로 이동)
@@ -98,6 +98,8 @@ final class CashbackViewController: UIViewController {
     }
 }
 ```
+
+> 💡 오퍼월의 왼쪽·오른쪽·아래를 `safeAreaLayoutGuide` 가 아니라 `view` 가장자리에 붙인 이유는 아래 'iPhone Duo 에서의 오퍼월' 절을 보세요.
 
 ### 삽입형에 넘길 주소 만들기
 
@@ -148,7 +150,7 @@ if let url = TnkPpiHybSdk.shared.buildOfferwallURL(extraParams: ["hideHeader": "
 
 오퍼월이 화면 맨 위, 상태바 바로 아래까지 차지할 때만 연결하세요. 앱의 상단 바(내비게이션 바 등) 아래에 넣었다면 상태바는 앱 상단 바에 맞춘 그대로 두면 됩니다.
 
-앱 화면 안에 넣으면 오퍼월 위·아래 빈 영역에는 앱 화면의 배경색이 그대로 보입니다. 다크 모드에 맞춰 그 화면의 배경색을 지정해 주세요.
+앱 화면 안에 넣으면 오퍼월 위쪽 빈 영역(아래도 안전 영역에 붙였다면 아래 빈 영역도)에는 앱 화면의 배경색이 그대로 보입니다. 다크 모드에 맞춰 그 화면의 배경색을 지정해 주세요.
 
 ### 탭에 넣을 때 주의
 
@@ -181,6 +183,59 @@ override func viewWillAppear(_ animated: Bool) {
 앱 화면 안에 넣어도 표시되는 것은 오퍼월 전체 화면입니다. 지면 하나의 광고 묶음만 앱 화면 일부에 보여 주려면 [10. 플레이스먼트 뷰](placement.md)를 사용하세요 (iOS SDK 1.0.7 이상).
 
 특정 광고의 상세 화면으로 바로 보내려면 [8. 특정 광고 진입](ad-entry.md)을 사용하세요.
+
+---
+
+## iPhone Duo 에서의 오퍼월
+
+iPhone Duo 는 접으면 바깥 화면을, 펼치면 넓은 안쪽 화면을 씁니다. 오퍼월 화면은 크기에 맞춰 다시 그려지므로, 접고 펼 때 다시 불러오거나 따로 호출할 것은 없습니다. 가로로 돌린 아이폰에서도 같은 내용이 적용됩니다. 앱 화면 안에 넣었다면 배치만 아래처럼 해 주세요.
+
+전체 화면으로 열었다면(`openOfferwall`) iOS SDK 1.0.10 이상에서 접은 화면·펼친 화면 모두 화면 끝까지 그려집니다. 버튼과 글자는 안전 영역 안쪽에 놓입니다. 앱 코드를 고칠 필요가 없습니다.
+
+### 앱 화면 안에 넣었다면 이렇게 해 주면 더 좋아요
+
+**위쪽만 안전 영역에 두고, 왼쪽·오른쪽·아래는 화면 끝(`view`)에 붙여 주세요.** 접은 Duo 는 오른쪽에 상태 바 세로 줄이 있고, 가로로 돌린 아이폰은 옆에 노치가, 아래에 홈 인디케이터가 있습니다. 세로 아이폰도 아래에 홈 인디케이터가 있습니다. 이 가장자리를 안전 영역(`safeAreaLayoutGuide`)에 맞추면 오퍼월 옆·아래에 앱 배경색 띠가 남고, 오퍼월 화면 안의 팝업(안내·동의 등)의 어두운 배경도 그 앞에서 끊겨 보입니다.
+
+끝까지 붙여도 오퍼월이 버튼과 글자를 왼쪽·오른쪽·아래 안전 영역 안쪽에 직접 두므로 가려지지 않습니다. 아래쪽은 홈 인디케이터나 반투명 탭 바 뒤까지 배경이 이어지고, 아래쪽 내용과 아래에 고정된 버튼('맨 위로' 버튼 등)은 오퍼월이 알아서 위로 띄웁니다. 위의 삽입 예제가 이 배치이고, 네 변을 모두 안전 영역에 붙였다면 세 줄만 바꾸면 됩니다.
+
+```diff
+ NSLayoutConstraint.activate([
+     offerwall.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+-    offerwall.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+-    offerwall.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
++    offerwall.leadingAnchor.constraint(equalTo: view.leadingAnchor),
++    offerwall.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+-    offerwall.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
++    offerwall.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+ ])
+```
+
+**크기는 Auto Layout 제약에 맡겨 주세요.** 처음 화면 크기나 `UIScreen.main.bounds` 로 크기를 정해 두면 접고 펼 때 따라오지 않습니다. `frame` 으로 배치하는 앱이라면 `viewDidLayoutSubviews` 에서 폭과 아래는 `view.bounds`, 위만 안전 영역을 빼서 다시 지정하세요.
+
+```swift
+// frame 으로 배치하는 경우입니다. 이때는 위의 제약 코드와 translatesAutoresizingMaskIntoConstraints = false 를 쓰지 않습니다.
+override func viewDidLayoutSubviews() {
+    super.viewDidLayoutSubviews()
+    let insets = view.safeAreaInsets
+    offerwall.frame = CGRect(x: 0, y: insets.top,
+                             width: view.bounds.width,
+                             height: view.bounds.height - insets.top)
+}
+```
+
+**위쪽은 지금처럼 안전 영역에 두세요.** 상태 바·노치 아래로 들어가지 않습니다. 그 빈 영역에는 앱 화면의 배경색이 보이니 `view.backgroundColor` 를 지정해 주세요.
+
+### 한 번 확인해 보세요
+
+Xcode 시뮬레이터의 `iPhone Duo` 로 접은 화면과 펼친 화면을, 일반 아이폰 시뮬레이터로 가로 화면을 확인해 보세요.
+
+- 오퍼월 옆과 아래(홈 인디케이터 자리)에 흰 띠나 빈 띠가 없습니다.
+- 팝업의 어두운 배경이 화면 끝까지 덮습니다.
+- 접었다 펴고 다시 접어도 오퍼월이 화면에 맞습니다.
+- 버튼과 글자가 상태 바 줄·노치·홈 인디케이터에 가려지지 않습니다.
+- '맨 위로' 같은 아래쪽 버튼이 탭 바에 가려지지 않습니다.
+
+문제가 보이면 [문제 해결](troubleshooting.md)의 '오퍼월 옆이나 아래(홈 인디케이터 자리)에 빈 띠가 생깁니다' 항목을 보세요.
 
 ---
 
@@ -250,7 +305,7 @@ TnkPpiHybSdk.shared.openOfferwall(from: self, extraParams: ["theme": "light"])  
 
 (iOS SDK 1.0.10 이상) 전체 화면으로 열면 오퍼월이 화면 끝까지 그려집니다. 가로 화면에서도 좌우와 홈 인디케이터 영역까지 오퍼월 배경이 이어지고, 버튼과 글자는 기기 안전 영역 안쪽에 배치됩니다.
 
-앱 화면 안에 넣은 경우에는 위 '상태바와 배경색'처럼 상태바를 연결해야 글자색이 배경과 겹치지 않습니다. 상태바·하단 빈 영역의 배경색은 앱 화면에서 처리합니다.
+앱 화면 안에 넣은 경우에는 위 '상태바와 배경색'처럼 상태바를 연결해야 글자색이 배경과 겹치지 않습니다. 상태바 쪽 빈 영역의 배경색은 앱 화면에서 처리합니다. 아래도 안전 영역에 붙였다면 아래 빈 영역의 배경색도 앱 화면에서 처리합니다.
 
 ---
 
