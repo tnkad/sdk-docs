@@ -207,6 +207,6 @@ if (!consumed) {
 - 화면을 여는 다른 메서드와 달리, 앱 화면이 보이지 않아도 예외를 던지지 않습니다. 이때는 SDK 에 링크만 전달됩니다.
 - 앱 화면 안에 넣은 오퍼월(`TnkOfferwallView`)이 이미 불러와진 상태라면 새 화면을 열지 않고 그 뷰로 링크를 전달합니다 — [5. 화면 안에 오퍼월 넣기](embedded-offerwall.md)
 
-지원하는 링크 종류와 카테고리·필터·큐레이션 ID 는 [Android 6. 딥링크](../android/deeplink.md)의 '지원하는 딥링크'와 같습니다. 위 `3`·`301` 은 예시 값이며, 실제 ID 는 TnkFactory 담당자에게 받으세요.
+지원하는 링크 종류와 카테고리·필터·큐레이션 ID 는 [Android 6. 딥링크](../android/deeplink.md)의 '지원하는 딥링크'와 같습니다. 위 `3`·`301` 은 예시 값이며, 실제 ID 는 TnkFactory 담당자에게 받으세요. 오퍼월 첫 화면으로 보내려면 `'tnkscheme://select_menu?cat_id=0'` 을 넘기세요.
 
 다음: [4. 플레이스먼트](placement.md)

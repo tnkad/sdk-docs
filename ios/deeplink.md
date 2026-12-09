@@ -19,13 +19,18 @@ tnkscheme://curation_list?crt_id=12
 
 | 링크 | 사용자가 보는 것 |
 |---|---|
+| `tnkscheme://select_menu?cat_id=0` | 오퍼월 첫 화면(추천 탭)이 선택됩니다. 추천 탭이 없는 오퍼월 구성에서는 첫 번째 카테고리 탭이 선택됩니다. |
 | `tnkscheme://select_menu?cat_id={카테고리 ID}` | 오퍼월이 열리고 해당 카테고리 탭이 선택됩니다. |
 | `tnkscheme://select_menu?cat_id={카테고리 ID}&filter_id={필터 ID}` | 해당 카테고리 탭에서 그 필터까지 선택됩니다. 필터가 그 탭에 없으면 '전체'가 선택됩니다. |
 | `tnkscheme://curation_list?crt_id={큐레이션 ID}` | 오퍼월이 열리고 해당 큐레이션의 전체 목록 화면(큐레이션 헤더의 '더보기'를 눌렀을 때와 같은 화면)이 열립니다. 오퍼월 첫 화면(추천 탭)에 있는 큐레이션에 씁니다. |
 | `tnkscheme://curation_list?crt_id={큐레이션 ID}&cat_id={카테고리 ID}` | 카테고리 탭 안에 있는 큐레이션일 때 씁니다. 해당 카테고리 탭으로 이동한 뒤 그 큐레이션의 전체 목록 화면이 열립니다. |
 | `tnkscheme://curation_list?crt_id={큐레이션 ID}&cat_id={카테고리 ID}&filter_id={필터 ID}` | 해당 카테고리 탭에서 그 필터를 선택한 상태로 큐레이션의 전체 목록 화면이 열립니다. 필터가 그 탭에 없거나 `filter_id` 를 생략하면 '전체'가 선택됩니다. |
 
+`select_menu` 링크를 받으면 지정한 탭의 맨 위가 보입니다. 오퍼월이 닫혀 있으면 열면서 이동합니다. 오퍼월 안에서 연 상세·문의/내역 같은 화면이 떠 있으면 먼저 닫힙니다. 오퍼월을 열 때 나오는 안내 팝업, 개인정보 동의 창, 광고 참여 페이지처럼 오퍼월에서 따로 연 웹 페이지는 딥링크로 닫히지 않습니다.
+
 <figure><img src="../assets/ios/deeplink-select-menu-game-tab.png" alt="딥링크로 열린 오퍼월. 게임 탭이 선택되어 있고 필터 칩과 광고 목록이 보임" width="300"><figcaption><p>iOS 에서 딥링크를 받으면 오퍼월이 열리고 지정한 탭(여기서는 게임)이 선택됩니다.</p></figcaption></figure>
+
+오퍼월 첫 화면으로 보낼 때는 꼭 `tnkscheme://select_menu?cat_id=0` 을 쓰세요. 빈 링크 `tnkscheme://` 는 처리되지 않으며 `handleScheme` 이 `false` 를 돌려줍니다(아래 '반환값' 참고).
 
 `curation_list` 의 `crt_id` 는 필수이고, `cat_id`·`filter_id` 는 선택입니다. 전체 목록 화면을 닫으면(뒤로가기 또는 X) 오퍼월로 돌아옵니다. 큐레이션이 없거나 그 사용자에게 보여 줄 광고가 없으면 목록 화면은 열리지 않습니다(`cat_id` 를 지정했다면 그 탭까지는 이동합니다). 큐레이션 목록 딥링크도 기존 `handleScheme` 호출 그대로 쓰며, 아래 연동 방법은 `select_menu` 와 같습니다.
 
