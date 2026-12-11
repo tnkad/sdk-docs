@@ -22,12 +22,12 @@ flutter pub add tnk_ppi_hyb
 
 ```yaml
 dependencies:
-  tnk_ppi_hyb: ^1.0.0
+  tnk_ppi_hyb: ^1.0.1
 ```
 
 pub.dev 에서 게시자가 인증된 `tnkfactory.com` 인지 확인하고 받으세요.
 
-플러그인은 하이브리드(V4) SDK(Android `com.tnkfactory.ad:hrwd` 1.0.19, iOS `TnkPpiHyb` 1.0.9)를 함께 가져옵니다. 이 SDK 들을 앱에 따로 추가하지 않습니다.
+플러그인은 하이브리드(V4) SDK(Android `com.tnkfactory.ad:hrwd` 1.0.21, iOS `TnkPpiHyb` 1.0.11)를 함께 가져옵니다. CocoaPods 로 빌드하면 iOS SDK 는 1.0.9 에 머뭅니다(아래 'SPM 과 CocoaPods'). 이 SDK 들을 앱에 따로 추가하지 않습니다.
 
 ---
 
@@ -46,7 +46,7 @@ maven {
 
 `content` 필터는 이 저장소를 TNK 그룹(`com.tnkfactory.ad`)에만 쓰게 하여 다른 의존성은 이 저장소에서 찾지 않게 합니다.
 
-**안 하면:** 앱 빌드가 `Could not find com.tnkfactory.ad:hrwd:1.0.19` 로 실패합니다.
+**안 하면:** 앱 빌드가 `Could not find com.tnkfactory.ad:hrwd:1.0.21` 로 실패합니다.
 
 > ⚠️ 기존 `tnk_flutter_rwd` 플러그인과 한 앱에 함께 두는 동안에는 `content` 필터를 **넣지 마세요.** 필터가 기존 SDK(`com.tnkfactory:rwd`)를 가려 빌드가 실패합니다 — [기존 플러그인에서 이관](migration.md)
 
@@ -89,7 +89,7 @@ flutter:
     enable-swift-package-manager: true
 ```
 
-- **CocoaPods 로 빌드하는 경우:** CocoaPods 공용 저장소(trunk)가 2026-12-02 부터 읽기 전용이 되므로, 그 뒤에 나오는 SDK 는 SPM 으로만 받을 수 있습니다. 이 플러그인은 `TnkPpiHyb` 1.0.9 이상 1.1 미만(`~> 1.0.9`)을 받습니다.
+- **CocoaPods 로 빌드하는 경우:** CocoaPods 공용 저장소(trunk)가 2026-12-02 부터 읽기 전용이 되므로, 그 뒤에 나오는 SDK 는 SPM 으로만 받을 수 있습니다. 이 플러그인은 `TnkPpiHyb` 1.0.9 이상 1.1 미만(`~> 1.0.9`)을 받지만, CocoaPods 에는 1.0.9 까지만 있어 CocoaPods 로 빌드하는 앱은 1.0.9 에 머뭅니다. 1.0.10 이상(플러그인 1.0.1 은 1.0.11)은 SPM 으로만 받을 수 있습니다.
 - **업데이트:** SPM 은 `flutter pub upgrade tnk_ppi_hyb` 를 실행하면 플러그인 새 버전이 맞는 SDK 를 가져옵니다. CocoaPods 는 플러그인을 올린 뒤 `pod install` 이 `TnkPpiHyb` 버전 충돌을 알리면(`Podfile.lock` 이 옛 버전을 잡고 있는 경우) `cd ios && pod update TnkPpiHyb` 를 실행합니다.
 - **`TnkPpiHyb` 를 앱에 따로 추가하지 마세요.** `Podfile` 의 `pod 'TnkPpiHyb'` 와 Xcode 의 패키지 추가 모두 해당합니다. 플러그인이 이미 가져오므로 같은 SDK 가 중복으로 들어가거나 플러그인과 다른 버전에 묶여 빌드나 실행에서 문제가 생길 수 있습니다(공개 iOS 가이드 [1. 설치](../ios/install.md)의 경고와 같은 이유).
 

@@ -68,7 +68,7 @@ maven {
 ```diff
  dependencies:
 -  tnk_flutter_rwd: ^0.8.14
-+  tnk_ppi_hyb: ^1.0.0
++  tnk_ppi_hyb: ^1.0.1
 ```
 
 ```diff

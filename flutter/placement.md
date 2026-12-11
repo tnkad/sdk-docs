@@ -58,7 +58,7 @@ ListView(children: [
 | `keepAlive` | 항목을 필요할 때 만드는 목록(lazy list)에서 화면 밖으로 나가도 네이티브 뷰를 유지할지. 기본 `true` |
 | `controller` | `TnkPlacementController`. `refresh()` · `clickItem()` 을 코드에서 호출할 때 |
 | `onLoaded` | 불러오기에 성공했을 때. `info.count` 가 `0` 이면 보여 줄 광고가 없다는 뜻이며 위젯은 접힌 채로 있습니다 |
-| `onFailed` | 불러오기에 실패했을 때(위젯은 접힙니다). 코드: `-2` 5초 안에 응답 없음, `-1` 네트워크·그 밖의 오류, 그 외는 서버 코드 |
+| `onFailed` | 불러오기에 실패했을 때(위젯은 접힙니다). 코드: `-2` 5초 안에 응답 없음, `-1` 네트워크·그 밖의 오류, `-3` 지면 문서를 불러오지 못함(네트워크 없음, 또는 광고 차단기·VPN·DNS 필터 등으로 연결이 막힘. 원인은 구분하지 않습니다), 그 외는 서버 코드 |
 | `onItemClicked` | 사용자가 광고를 눌렀을 때. 이어서 SDK 가 상세 화면을 엽니다 |
 | `onItemClosed` | 광고를 눌러 열린 화면이 닫혔을 때. 참여 결과를 목록에 반영하려면 여기서 `refresh()` 를 호출합니다 |
 | `onMoreClicked` | 사용자가 '더보기'를 눌렀을 때 |
@@ -117,7 +117,7 @@ await data.dispose();                               // 필요 없어지면
 | `dispose()` | 숨겨 둔 SDK 뷰를 제거하고 스트림을 닫습니다. 여러 번 호출해도 안전합니다 |
 | `isDisposed` | `dispose()` 를 호출했는지 |
 
-- 불러오기에 실패하면 `TnkPlacementException` 이 발생하고 `code` 를 담습니다: `-2` 5초 안에 응답 없음(안전장치로 20초), `-1` 네트워크·그 밖의 오류(불러오는 동안 Android 화면이 완전히 사라진 경우 포함), 그 외는 서버 코드. 실패하면 남는 핸들은 없습니다. 광고가 없는 지면은 오류가 아닙니다(`count == 0`).
+- 불러오기에 실패하면 `TnkPlacementException` 이 발생하고 `code` 를 담습니다: `-2` 5초 안에 응답 없음(안전장치로 20초), `-1` 네트워크·그 밖의 오류(불러오는 동안 Android 화면이 완전히 사라진 경우 포함), `-3` 지면 문서를 불러오지 못함(네트워크 없음, 또는 광고 차단기·VPN·DNS 필터 등으로 연결이 막힘. 원인은 구분하지 않습니다), 그 외는 서버 코드. 실패하면 남는 핸들은 없습니다. 광고가 없는 지면은 오류가 아닙니다(`count == 0`).
 - 데이터를 붙일 화면이 없으면 `PlatformException` 이 발생합니다(Android `no_activity`, iOS `no_presenter`). 앱이 화면에 보이는 동안 호출하세요.
 - 핸들마다 `dispose()` 를 호출할 때까지 숨겨진 SDK 뷰를 하나 유지합니다(Android: 현재 Activity 안의 `GONE` 뷰, iOS: 키 윈도우 안의 높이 0 숨김 뷰). 핸들은 서로 독립적입니다. 필요 없어지면 `dispose()` 하세요.
 - Android 에서 엔진이 유지된 채 Activity 가 다시 만들어지면 핸들은 새 Activity 에 새 숨김 뷰를 만들어 같은 설정으로 다시 불러오고, 결과는 `loaded`(또는 `failed`)로 옵니다. 그때 상세 화면이 열려 있었다면 그 `itemClosed` 는 오지 않고, 그 사이의 `clickItem` 은 `success: false, code: -1` 을 돌려줍니다. Activity 가 완전히 사라지거나 엔진이 분리되면 뷰가 해제되고 핸들의 호출은 '불러오지 않음' 응답을 돌려줍니다. 이후의 Activity 가 핸들을 되살리지 않으므로 `loadPlacementData` 를 다시 호출하세요.

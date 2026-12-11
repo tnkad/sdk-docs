@@ -21,8 +21,10 @@ description: 오퍼월 전체를 Flutter 앱 화면 안(예를 들어 하단 탭
 ```dart
 final controller = TnkOfferwallController();
 
-// 앱의 한 탭. 화면 맨 위가 상태바이므로 SafeArea 안에 넣습니다.
+// 앱의 한 탭. 위쪽(상태바)만 SafeArea 에 두고, 좌우·아래는 화면 끝까지 붙입니다.
 SafeArea(
+  left: false,
+  right: false,
   bottom: false,
   child: TnkOfferwallView(
     extraParams: const {'hideHeader': '1'}, // 선택: 오퍼월 자체 헤더 숨기기
@@ -52,7 +54,7 @@ SafeArea(
 - **닫기 요청.** 오퍼월에서 닫기 버튼이 있는 화면(상단 헤더, 거부한 동의 화면, 네트워크 오류 대화상자의 '닫기' 버튼)은 `onCloseRequested` 만 호출합니다. 플러그인은 Android·iOS 모두에서 앱 화면이나 앱을 닫지 않습니다. 콜백이 없으면 요청은 무시됩니다.
 - **다시 불러오기.** 위젯은 마지막 페이지를 유지합니다. `setUserName` 으로 사용자를 바꾼 뒤, 또는 네트워크 오류 대화상자에서 '닫기'를 누른 뒤(SDK 가 웹 화면을 비운 다음 `onCloseRequested` 가 옵니다)에는 이전 사용자의 화면이 남거나 빈 화면이 될 수 있습니다. 이런 경우 오퍼월을 다시 보여 주려면 [4. 플레이스먼트](placement.md)의 위젯처럼 새 `Key` 로 위젯을 다시 만드세요. `controller.reload()` 는 아직 제공하지 않습니다.
 - **제스처.** 위젯 위의 모든 터치는 네이티브 웹 화면으로 갑니다(세로 스크롤, 오퍼월 안의 가로 스와이프, iOS 의 가장자리 스와이프 뒤로가기). 위젯을 감싼 Flutter 스크롤 화면은 위젯 위의 터치로는 스크롤되지 않습니다.
-- **SafeArea.** 위젯은 상태바나 노치만큼 오퍼월을 안쪽으로 밀어 주지 않습니다. `SafeArea` 안에 넣으세요.
+- **SafeArea.** 위젯은 위쪽 상태바만큼 오퍼월을 안쪽으로 밀어 주지 않습니다. 위쪽만 지키는 `SafeArea(left: false, right: false, bottom: false, child: …)` 안에 넣으세요. 좌우·아래는 화면 끝까지 붙입니다. 좌우 안전 영역(예: 접힌 iPhone Duo 의 카메라 쪽, 가로로 돌린 화면의 노치)과 아래 안전 영역은 오퍼월이 직접 처리하므로 내용이 가려지지 않습니다. Flutter 의 `SafeArea` 는 기본으로 좌우도 띄우는데, 그러면 오퍼월이 좌우 안전 영역을 알 수 없고 양옆에 앱 배경색 띠가 남습니다.
 - **보상.** 위젯 안에서 받은 보상은 전체 화면 오퍼월과 같이 `TnkPpiHybSdk.rewards` 로 옵니다 — [3. 전체 화면 오퍼월](offerwall.md)
 
 ### 뒤로가기(Android)
