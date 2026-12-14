@@ -66,7 +66,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.tnkfactory.ad:hrwd:1.0.21")
+    implementation("com.tnkfactory.ad:hrwd:1.0.22")
 }
 ```
 
