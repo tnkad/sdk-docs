@@ -57,7 +57,7 @@ Flutter 앱에 오퍼월을 처음 붙이는 모든 개발사에게 필요합니
 
 ```yaml
 dependencies:
-  tnk_ppi_hyb: ^1.0.1
+  tnk_ppi_hyb: ^1.0.2
 ```
 
 **안 하면(Android 에서 저장소를 추가하지 않으면):** Android 빌드가 `Could not find com.tnkfactory.ad:hrwd:1.0.21` 로 실패합니다.
