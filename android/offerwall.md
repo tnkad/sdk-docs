@@ -75,7 +75,7 @@ Activity 는 `onCreate`, Fragment 는 `onViewCreated` 에서 **뷰 하나당 한
 
 ### 3. 닫기 요청 처리
 
-사용자가 오퍼월의 닫기(X) 버튼이나 네트워크 연결 오류 팝업의 [닫기]를 누르면 `onCloseRequested` 가 호출됩니다.
+사용자가 오퍼월의 닫기(X) 버튼이나 오퍼월 로드 실패 팝업의 [닫기]를 누르면 `onCloseRequested` 가 호출됩니다. 광고 페이지에서 뜬 오류 팝업의 [닫기]는 광고 페이지만 닫습니다.
 
 ```kotlin
 binding.offerwallView.onCloseRequested = {
@@ -150,7 +150,7 @@ ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
 
 ## 화면 설정
 
-오퍼월을 열 때 `extraParams` 로 화면 모양을 바꿀 수 있습니다. 공개된 키는 `hideHeader`, `hideBack`, `theme` 세 가지입니다. `theme` 은 아래 '다크 모드' 절에서 설명합니다.
+오퍼월을 열 때 `extraParams` 로 화면 모양을 바꿀 수 있습니다. 공개된 키는 `hideHeader`, `hideBack`, `theme`, `lang` 네 가지입니다. `theme` 은 아래 '다크 모드' 절에서, `lang` 은 '화면 언어' 절에서 설명합니다.
 
 ```kotlin
 // 전체 화면으로 열 때
@@ -215,6 +215,38 @@ TnkPpiHybSdk.openOfferwall(this, extraParams = mapOf("theme" to "light"))   // "
 (Android SDK 1.0.13 이상) 전체 화면으로 열면 SDK 가 상태바 아이콘과 하단 내비게이션 바 영역의 색까지 오퍼월 화면에 맞춥니다.
 
 앱 화면 안에 넣은 경우에는 오퍼월 테마에 맞춰 **앱 상태바의 아이콘 색(밝게·어둡게)이 바뀝니다.** 앱 상태바 배경과 아이콘 색이 어울리지 않으면 `theme` 를 앱 화면에 맞춰 고정하세요. 하단 영역과 상태바 배경은 앱 화면에서 처리합니다.
+
+---
+
+## 화면 언어
+
+오퍼월과 플레이스먼트 화면은 기기 언어에 따라 한국어·영어·일본어로 표시되고, 그 밖의 언어는 영어로 표시됩니다. 이전 SDK 버전에서도 기기 언어를 따르며, SDK 업데이트나 별도 설정은 필요 없습니다. 다만 기기에 언어를 여러 개 등록했다면 Android SDK 1.0.22 이하에서는 첫 번째 언어 대신 목록에 있는 다른 지원 언어로 표시될 수 있습니다.
+
+SDK 의 오류 안내 창과 동의 전 포인트 조회의 `retMessage` 는 Android SDK 1.0.23 이상에서 기기 언어를 따르고, 그 이전 버전은 한국어로 표시됩니다.
+
+앱 안에 언어 설정이 따로 있어 기기 언어와 다른 언어를 보여 줘야 한다면 `extraParams` 의 `lang` 에 언어를 넘기세요.
+
+```kotlin
+// 전체 화면으로 열 때
+TnkPpiHybSdk.openOfferwall(this, extraParams = mapOf("lang" to "ja"))
+
+// 앱 화면 안에 넣을 때
+binding.offerwallView.loadOfferwall(extraParams = mapOf("lang" to "ja"))
+```
+
+| `lang` | 오퍼월 화면 문구 |
+|---|---|
+| `"ko"` | 한국어 |
+| `"en"` | 영어 |
+| `"ja"` | 일본어 |
+| 그 밖의 언어 코드 (예: `"zh"`) | 영어 |
+| 넣지 않음 (기본) | 기기 언어를 따릅니다. |
+
+`"ja-JP"` 처럼 지역이 붙은 값도 앞의 언어 부분으로 인식합니다.
+
+- `lang` 은 `extraParams` 를 받는 `openOfferwall` · `loadOfferwall` · `buildOfferwallUrl` 에 넘깁니다. 지정한 호출에만 적용되므로 열 때마다 넘기세요.
+- 플레이스먼트 뷰에는 `lang` 을 지정할 수 없습니다. 지면과 지면에서 눌러 연 화면, `adDetail` · `adJoin` · `adAction` 과 딥링크로 연 오퍼월은 기기 언어를 따릅니다.
+- `lang` 으로 바뀌는 것은 오퍼월 화면의 문구뿐입니다. SDK 의 오류 안내 창에는 적용되지 않으며, 광고 제목·설명처럼 서버에서 내려오는 내용은 `lang` 으로 바뀌지 않습니다.
 
 ---
 

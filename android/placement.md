@@ -200,21 +200,24 @@ override fun onMoreClicked(placementId: String): Boolean {
 | `code` | 뜻 | 확인할 것(진단용) |
 |---|---|---|
 | `-2` (`TnkPlacementView.CODE_TIMEOUT`) | `load` 뒤 5초 안에 결과가 없었습니다 | 네트워크를 확인하고 필요하면 `load` 를 다시 호출합니다 |
-| `-1` (`TnkPlacementView.CODE_UNKNOWN`) | 네트워크 오류, 에뮬레이터·가상 기기, 빈 지면 ID, 지원하지 않는 지면 유형 등 기타 실패입니다 | 네트워크와 실기기 여부, 지면 ID 가 비어 있지 않은지 확인합니다. 계속되면 담당자에게 문의해 주세요 |
+| `-3` (`TnkPlacementView.CODE_LOAD_ERROR`) | 지면 화면을 불러오지 못했습니다(네트워크 끊김, 광고 차단 앱·VPN 등) (Android SDK 1.0.21 이상. 그 이전 버전에서는 `-1` 로 옵니다) | 네트워크와 차단 설정을 확인하고 `load` 를 다시 호출합니다 |
+| `-1` (`TnkPlacementView.CODE_UNKNOWN`) | 지면 화면은 열렸지만 광고 목록을 받지 못한 통신 오류, 에뮬레이터·가상 기기, 빈 지면 ID, 지원하지 않는 지면 유형 등 기타 실패입니다 | 네트워크와 실기기 여부, 지면 ID 가 비어 있지 않은지 확인합니다. 계속되면 담당자에게 문의해 주세요 |
 | 그 밖의 값 | 서버가 알려 준 코드를 그대로 전달한 값입니다 (예: `17`) | 담당자에게 받은 지면 ID 와 앱 ID 가 맞는지 확인하고, 계속되면 담당자에게 문의해 주세요 |
 
 ```kotlin
 override fun onFailed(placementId: String, code: Int) {
     when (code) {
         TnkPlacementView.CODE_TIMEOUT -> { /* 5초 안에 응답 없음 — 필요하면 load 를 다시 호출 */ }
-        TnkPlacementView.CODE_UNKNOWN -> { /* 네트워크 오류·에뮬레이터 등 */ }
+        TnkPlacementView.CODE_LOAD_ERROR -> { /* 지면 화면 로드 실패(SDK 1.0.21 이상) — 필요하면 앱에서 안내 */ }
+        TnkPlacementView.CODE_UNKNOWN -> { /* 광고 목록 통신 오류·에뮬레이터 등 기타 실패 */ }
         else -> { /* 서버가 알려 준 코드(예: 17). 계속되면 담당자에게 문의 */ }
     }
 }
 ```
 
 - 5초는 뷰가 화면에 붙어 있는 동안만 셉니다. 화면에 붙이기 전에 `load` 하면 붙는 순간부터 세고, 화면에서 떨어지면 멈췄다가 다시 붙을 때 이어서 셉니다.
-- 네트워크 오류가 나도 오퍼월의 재시도 안내 팝업은 뜨지 않고, 뷰가 접힌 뒤 `onFailed(-1)` 로만 알립니다. 다시 시도하려면 `load` 를 다시 호출하세요.
+- 네트워크 오류가 나도 오퍼월의 재시도 안내 팝업은 뜨지 않고, 뷰가 접힌 뒤 `onFailed` 로만 알립니다. 다시 시도하려면 `load` 를 다시 호출하세요.
+- `-3` 일 때 SDK 의 오류 안내 창과 같은 문구를 앱에서 보여 주려면 Android SDK 1.0.23 이상에서 `TnkPpiHybSdk.loadErrorTitle` · `TnkPpiHybSdk.loadErrorMessage` 를 쓰세요. 기기 언어에 맞는 문구를 돌려줍니다. Android SDK 1.0.21·1.0.22 에서는 `TnkPpiHybSdk.LOAD_ERROR_TITLE` · `TnkPpiHybSdk.LOAD_ERROR_MESSAGE`(한국어 고정)를 쓰세요.
 - 시간 초과 뒤에 늦게 온 결과는 다음 `load` 전까지 무시합니다.
 - 실패하면 Logcat 태그 `TnkPlacementView` 에 코드와 이유가 남습니다.
 - 실패 코드는 `TnkCode` 가 아니라 `TnkPlacementView` 의 상수입니다.
@@ -766,7 +769,7 @@ placementView.clickItem(ad.getAppId()); // 결과가 필요 없을 때
 | 접힌 상태 | `GONE` | 높이 0 + `isHidden = true` |
 | `appId` 인자 타입 | `appId: Long` | `appId: Int64` |
 | 화면에 넣는 방법 | XML 레이아웃 또는 코드 | 코드로 만들어 넣기(권장) |
-| 실패 코드 상수 | `TnkPlacementView.CODE_TIMEOUT`(-2) · `CODE_UNKNOWN`(-1) | 상수 없이 `-2`·`-1` 숫자 사용 |
+| 실패 코드 상수 | `TnkPlacementView.CODE_TIMEOUT`(-2) · `CODE_UNKNOWN`(-1) · `CODE_LOAD_ERROR`(-3, Android SDK 1.0.21 이상) | `TnkPlacementView.codeLoadError`(-3, iOS SDK 1.0.11 이상), `-2`·`-1` 은 숫자 사용 |
 | 읽기 전용 속성 | `placementId` · `pubInfo` · `adList` | `placementId` · `pubInfo` · `adList` · `contentHeight` |
 | 정리 | 화면 생명주기에 따라 자동 | 뷰가 해제될 때 자동. 먼저 정리하려면 `cleanup()` 호출 |
 | 정보·목록 속성 | `pubInfo` · `adList` · `getAdListJson()` · `filterIds: List<Int>?` | `pubInfo` · `adList` · `adListJson` · `filterIds: [Int]?` |

@@ -63,6 +63,9 @@ offerwallView.setOnCloseRequested(() -> {
 | `enableLogging(enabled: Boolean)` | 로그 켜기/끄기. 기본값은 `false` 입니다 |
 | `enableLogging(context: Context, enabled: Boolean)` | 위와 같습니다 (기존 네이티브(V3) SDK 와 같은 시그니처) |
 | `VERSION: String` | SDK 버전 문자열 |
+| `loadErrorTitle: String` | (SDK 1.0.23 이상) 오퍼월 로드 실패 안내의 제목을 기기 언어(한국어·영어·일본어, 그 밖의 언어는 영어)로 돌려줍니다. Java 에서는 `TnkPpiHybSdk.getLoadErrorTitle()` |
+| `loadErrorMessage: String` | (SDK 1.0.23 이상) 같은 안내의 본문(줄바꿈 `\n`). Java 에서는 `TnkPpiHybSdk.getLoadErrorMessage()` |
+| `LOAD_ERROR_TITLE` · `LOAD_ERROR_MESSAGE` | (SDK 1.0.21 이상) 같은 안내의 상수. 기기 언어와 관계없이 **한국어로 고정**됩니다. 기기 언어에 맞추려면 위의 `loadErrorTitle` · `loadErrorMessage` 를 쓰세요 |
 
 ### 사용자 · 개인정보
 
@@ -109,7 +112,7 @@ offerwallView.setOnCloseRequested(() -> {
 
 | 시그니처 | 설명 |
 |---|---|
-| `openOfferwall(context: Context, extraParams: Map<String, String>? = null)` | 전체 화면으로 오퍼월을 엽니다. `extraParams` 로 `hideHeader`·`hideBack`·`theme` 를 지정할 수 있습니다 ([4. 오퍼월 띄우기](offerwall.md)). 버튼 처리처럼 메인 스레드에서 호출하고, `context` 에는 지금 보이는 화면의 Activity 를 넘기는 것을 권장합니다 |
+| `openOfferwall(context: Context, extraParams: Map<String, String>? = null)` | 전체 화면으로 오퍼월을 엽니다. `extraParams` 로 `hideHeader`·`hideBack`·`theme`·`lang` 를 지정할 수 있습니다 ([4. 오퍼월 띄우기](offerwall.md)). 버튼 처리처럼 메인 스레드에서 호출하고, `context` 에는 지금 보이는 화면의 Activity 를 넘기는 것을 권장합니다 |
 | `buildOfferwallUrl(context: Context, extraParams: Map<String, String>? = null): String` | 오퍼월 주소를 문자열로 바로 만들어 돌려줍니다. 광고 ID 수집을 기다리지 않으므로 앱 첫 실행 직후에는 광고 ID 가 비어 있을 수 있습니다. `TnkOfferwall.show` 나 `loadOfferwall(url)` 에 넘길 때만 사용하고, 보통은 `openOfferwall` / `loadOfferwall()` 을 사용하세요 |
 
 > ⚠️ `buildOfferwallUrl` 이 만든 주소에는 사용자 정보가 담겨 있습니다. 로그로 남기거나 저장·외부로 보내지 말고 바로 `loadOfferwall` / `show` 에 넘기세요.
@@ -209,7 +212,7 @@ class TnkOfferwallView : FrameLayout {
 
 ### 닫기 요청 (`onCloseRequested`)
 
-오퍼월 화면에서 사용자가 닫기를 누르면 호출됩니다. 네트워크 오류 안내의 '닫기' 도 같은 규칙입니다.
+오퍼월 화면에서 사용자가 닫기를 누르면 호출됩니다. 오퍼월 로드 실패 팝업의 '닫기' 도 같은 규칙입니다. 광고 페이지에서 뜬 오류 팝업의 '닫기' 는 광고 페이지만 닫습니다.
 
 | 설정 | 사용자가 닫기를 누르면 |
 |---|---|
@@ -272,7 +275,8 @@ class TnkPlacementView @JvmOverloads constructor(
 | `refresh()` | 요청하는 동안 접지 않고 서버에서 목록을 다시 받아 바꿉니다. 받은 목록이 화면에 있는 목록과 같으면 보던 페이지와 가로 스크롤 위치가 그대로 유지되고, 달라졌으면 목록을 1페이지부터 새로 그립니다. 새 목록이 0건이면 접히고, 0건이던 지면에 광고가 생기면 다시 펼쳐집니다. 불러온 적이 없거나 불러오는 중이면 무시하고, 실패한 상태이면 `load` 와 같습니다. 메인 스레드에서 호출하세요 |
 | `clickItem(appId, onResult)` | (Java 는 `TnkPlacementClickCallback` 을 넘깁니다) 사용자가 그 광고 행을 누른 것과 같게 처리합니다. 결과는 `onResult(success, code)` 로 정확히 1번 옵니다. `code`: `0` 화면 열기 시작 · `1003` 목록에 없는 `appId` · `1004` 앞선 요청 처리 중 · `-1` 그 밖의 실패 · `-2` 3초 안에 응답 없음. 동작은 `success` 로 나누고 `code` 는 기록·진단용으로 쓰세요. 성공은 화면 열기를 시작했다는 뜻이며 참여·보상 완료가 아닙니다. 사용자의 동작(버튼 탭 등)에 대한 응답으로만 호출하세요. 메인 스레드에서 호출하세요 |
 | `CODE_TIMEOUT` (`-2`) | `onFailed` 의 코드. `load` 뒤 5초 안에 결과가 없을 때 |
-| `CODE_UNKNOWN` (`-1`) | `onFailed` 의 코드. 네트워크 오류·에뮬레이터·빈 지면 ID 등 기타 실패 |
+| `CODE_LOAD_ERROR` (`-3`) | `onFailed` 의 코드. 지면 화면을 불러오지 못했을 때(네트워크 끊김, 광고 차단 앱·VPN 등). SDK 1.0.21 이상이며, 그 이전 버전에서는 `-1` 로 옵니다 |
+| `CODE_UNKNOWN` (`-1`) | `onFailed` 의 코드. 광고 목록 통신 오류·에뮬레이터·빈 지면 ID 등 기타 실패 |
 
 | `layout_height` | 동작 |
 |---|---|
@@ -350,7 +354,7 @@ data class TnkPlacementAdItem(
 | 콜백 | 설명 |
 |---|---|
 | `onLoaded` | 불러오기 성공. `pubInfo` · `adList` 가 먼저 설정된 뒤 이 콜백이 오고, 그다음에 `onHeightChanged` 가 옵니다. `count` 는 불러온 광고 수(레이아웃에 따라 화면에 보이는 개수보다 많을 수 있음, 0 이면 광고 없음, 뷰는 접힘), `customData` 는 지면에 설정된 값(없으면 빈 문자열) |
-| `onFailed` | 불러오기 실패. 뷰는 접힙니다. `-2`: 5초 안에 응답 없음, `-1`: 기타 실패, 그 밖의 값은 서버가 알려 준 코드 — 계속되면 담당자에게 문의 |
+| `onFailed` | 불러오기 실패. 뷰는 접힙니다. `-2`: 5초 안에 응답 없음, `-3`: 지면 화면 로드 실패(SDK 1.0.21 이상, 그 이전 버전에서는 `-1`), `-1`: 기타 실패, 그 밖의 값은 서버가 알려 준 코드 — 계속되면 담당자에게 문의 |
 | `onItemClicked` | 지면 안의 광고를 누른 즉시 1번(오퍼월을 열기 전). 일반 광고는 이후 SDK 가 광고 상세를 전체 화면 오퍼월로 엽니다. 지면이나 항목에 따라 다른 화면이 열릴 수 있고, 이때 `appId` 는 광고 ID 가 아닐 수 있습니다. `appName` 은 누른 행의 이름(없으면 빈 문자열)입니다. 화면 통지용이므로 보상·과금 판단에 쓰지 마세요 |
 | `onItemClosed` | 항목을 눌러 SDK 가 연 화면(전체 화면 오퍼월 또는 앱 안에서 열린 페이지)이 닫혔을 때 1번. 외부 브라우저로 연 링크·더보기·정리된 뒤에는 호출하지 않습니다. 기본 구현은 빈 함수입니다 |
 | `onMoreClicked` | 지면의 '더보기'(레이아웃에 따라 머리글 또는 아래쪽 버튼)를 눌렀을 때. `true` 면 앱이 직접 처리, `false` 면 SDK 가 오퍼월 첫 화면을 엽니다 |
@@ -399,6 +403,6 @@ object TnkCode {
 | 플레이스먼트 뷰 `maxHeight` | `Int` (dp) | `CGFloat` (pt) |
 | 플레이스먼트 뷰 접힘 알림 | `onHeightChanged(0)` 을 보내지 않음 | 광고 없음으로 바뀜·실패·새 `load`·`cleanup()` 때 `onHeightChanged(0)` 을 보냄 |
 | 플레이스먼트 뷰 정리 | 화면 생명주기에 따라 자동 | 뷰 해제 때 자동, 먼저 정리하려면 `cleanup()` |
-| 플레이스먼트 뷰 실패 코드 상수 | `TnkPlacementView.CODE_TIMEOUT`(-2) · `CODE_UNKNOWN`(-1) | 상수 없이 `-2`·`-1` 숫자 사용 |
+| 플레이스먼트 뷰 실패 코드 상수 | `TnkPlacementView.CODE_TIMEOUT`(-2) · `CODE_UNKNOWN`(-1) · `CODE_LOAD_ERROR`(-3, Android SDK 1.0.21 이상) | `TnkPlacementView.codeLoadError`(-3, iOS SDK 1.0.11 이상), `-2`·`-1` 은 숫자 사용 |
 | 플레이스먼트 뷰 읽기 전용 속성 | `pubInfo` · `placementId` · `adList` · `getAdListJson()` | `pubInfo` · `placementId` · `contentHeight` · `adList` · `adListJson` |
 | 플레이스먼트 뷰 `clickItem` | `clickItem(appId: Long, onResult)` | `clickItem(appId: Int64, completion:)` |

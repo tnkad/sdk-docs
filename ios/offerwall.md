@@ -117,7 +117,7 @@ if let url = TnkPpiHybSdk.shared.buildOfferwallURL(extraParams: ["hideHeader": "
 
 ### 닫기 요청 처리
 
-사용자가 오퍼월의 닫기(X) 버튼이나 네트워크 연결 오류 팝업의 [닫기]를 누르면 `onCloseRequested` 가 호출됩니다.
+사용자가 오퍼월의 닫기(X) 버튼이나 오퍼월 로드 실패 팝업의 [닫기]를 누르면 `onCloseRequested` 가 호출됩니다. 광고 페이지에서 뜬 오류 팝업의 [닫기]는 광고 페이지만 닫습니다.
 
 | `onCloseRequested` | 사용자가 보는 것 | 언제 쓰나 |
 |---|---|---|
@@ -241,7 +241,7 @@ Xcode 시뮬레이터의 `iPhone Duo` 로 접은 화면과 펼친 화면을, 일
 
 ## 화면 설정
 
-오퍼월을 열 때 `extraParams` 로 화면 모양을 바꿀 수 있습니다. 공개된 키는 `hideHeader`, `hideBack`, `theme` 세 가지입니다. `theme` 은 아래 '다크 모드' 절에서 설명합니다.
+오퍼월을 열 때 `extraParams` 로 화면 모양을 바꿀 수 있습니다. 공개된 키는 `hideHeader`, `hideBack`, `theme`, `lang` 네 가지입니다. `theme` 은 아래 '다크 모드' 절에서, `lang` 은 '화면 언어' 절에서 설명합니다.
 
 ```swift
 // 전체 화면으로 열 때
@@ -306,6 +306,40 @@ TnkPpiHybSdk.shared.openOfferwall(from: self, extraParams: ["theme": "light"])  
 (iOS SDK 1.0.10 이상) 전체 화면으로 열면 오퍼월이 화면 끝까지 그려집니다. 가로 화면에서도 좌우와 홈 인디케이터 영역까지 오퍼월 배경이 이어지고, 버튼과 글자는 기기 안전 영역 안쪽에 배치됩니다.
 
 앱 화면 안에 넣은 경우에는 위 '상태바와 배경색'처럼 상태바를 연결해야 글자색이 배경과 겹치지 않습니다. 상태바 쪽 빈 영역의 배경색은 앱 화면에서 처리합니다. 아래도 안전 영역에 붙였다면 아래 빈 영역의 배경색도 앱 화면에서 처리합니다.
+
+---
+
+## 화면 언어
+
+오퍼월과 플레이스먼트 화면은 기기 언어에 따라 한국어·영어·일본어로 표시되고, 그 밖의 언어는 영어로 표시됩니다. 이전 SDK 버전에서도 기기 언어를 따르며, SDK 업데이트나 별도 설정은 필요 없습니다.
+
+SDK 의 오류 안내 창과 동의 전 포인트 조회의 `retMessage` 는 iOS SDK 1.0.13 이상에서 기기 언어를 따르고, 그 이전 버전은 한국어로 표시됩니다.
+
+앱 안에 언어 설정이 따로 있어 기기 언어와 다른 언어를 보여 줘야 한다면 `extraParams` 의 `lang` 에 언어를 넘기세요.
+
+```swift
+// 전체 화면으로 열 때
+TnkPpiHybSdk.shared.openOfferwall(from: self, extraParams: ["lang": "ja"])
+
+// 앱 화면 안에 넣을 때
+if let url = TnkPpiHybSdk.shared.buildOfferwallURL(extraParams: ["lang": "ja"]) {
+    offerwall.loadOfferwall(url)
+}
+```
+
+| `lang` | 오퍼월 화면 문구 |
+|---|---|
+| `"ko"` | 한국어 |
+| `"en"` | 영어 |
+| `"ja"` | 일본어 |
+| 그 밖의 언어 코드 (예: `"zh"`) | 영어 |
+| 넣지 않음 (기본) | 기기 언어를 따릅니다. |
+
+`"ja-JP"` 처럼 지역이 붙은 값도 앞의 언어 부분으로 인식합니다.
+
+- `lang` 은 `extraParams` 를 받는 `openOfferwall` · `buildOfferwallURL` 에 넘깁니다. 지정한 호출에만 적용되므로 열 때마다 넘기세요.
+- 플레이스먼트 뷰에는 `lang` 을 지정할 수 없습니다. 지면과 지면에서 눌러 연 화면, `adDetail` · `adJoin` · `adAction` 과 딥링크로 연 오퍼월은 기기 언어를 따릅니다.
+- `lang` 으로 바뀌는 것은 오퍼월 화면의 문구뿐입니다. SDK 의 오류 안내 창에는 적용되지 않으며, 광고 제목·설명처럼 서버에서 내려오는 내용은 `lang` 으로 바뀌지 않습니다.
 
 ---
 

@@ -176,11 +176,13 @@ func onMoreClicked(placementId: String) -> Bool {
 | `code` | 뜻 | 확인할 것(진단용) |
 |---|---|---|
 | `-2` | `load` 뒤 5초 안에 결과가 없었습니다 | 네트워크를 확인하고 필요하면 `load` 를 다시 호출합니다 |
-| `-1` | 네트워크 오류, 지원하지 않는 지면 유형 등 기타 실패입니다 (코드가 없는 실패도 `-1`) | 네트워크와 지면 ID 가 비어 있지 않은지 확인합니다 |
+| `-3` (`TnkPlacementView.codeLoadError`) | 지면 화면을 불러오지 못했습니다(네트워크 끊김, 광고 차단 앱·VPN 등) (iOS SDK 1.0.11 이상. 그 이전 버전에서는 `-1` 로 옵니다) | 네트워크와 차단 설정을 확인하고 `load` 를 다시 호출합니다 |
+| `-1` | 지면 화면은 열렸지만 광고 목록을 받지 못한 통신 오류, 지원하지 않는 지면 유형 등 기타 실패입니다 (코드가 없는 실패도 `-1`) | 네트워크와 지면 ID 가 비어 있지 않은지 확인합니다 |
 | 그 밖의 값 | 서버가 알려 준 코드를 그대로 전달한 값입니다 (예: `17`) | 담당자에게 받은 지면 ID 와 앱 ID 가 맞는지 확인하고, 계속되면 담당자에게 문의해 주세요 |
 
 - 5초는 뷰가 화면(window)에 붙어 있는 동안만 셉니다. 붙이기 전에 `load` 해도 되며, 붙는 순간부터 세기 시작합니다. 떨어지면 남은 시간을 기억했다가 다시 붙을 때 이어서 셉니다.
-- 네트워크 오류가 나도 오퍼월의 재시도 안내 팝업은 뜨지 않고, 뷰가 접힌 뒤 `onFailed(-1)` 로만 알립니다. 다시 시도하려면 `load` 를 다시 호출하세요.
+- 네트워크 오류가 나도 오퍼월의 재시도 안내 팝업은 뜨지 않고, 뷰가 접힌 뒤 `onFailed` 로만 알립니다. 다시 시도하려면 `load` 를 다시 호출하세요.
+- `-3` 일 때 SDK 의 오류 안내 창과 같은 문구를 앱에서 보여 주려면 `TnkPpiHybSdk.loadErrorTitle` · `TnkPpiHybSdk.loadErrorMessage` 를 쓰세요. iOS SDK 1.0.13 이상에서는 기기 언어에 맞는 문구를, 1.0.11·1.0.12 에서는 한국어 문구를 돌려줍니다.
 - 한 번의 `load` 에서 실패 뒤에 오는 결과는 모두 무시됩니다.
 
 ---
@@ -745,7 +747,7 @@ placementView.clickItem(appId: ad.appId) { success, code in
 | 접힌 상태 | 높이 0 + `isHidden = true` | `GONE` |
 | `appId` 인자 타입 | `appId: Int64` | `appId: Long` |
 | 화면에 넣는 방법 | 코드로 만들어 넣기(권장) | XML 레이아웃 또는 코드 |
-| 실패 코드 상수 | 상수 없이 `-2`·`-1` 숫자 사용 | `TnkPlacementView.CODE_TIMEOUT`(-2) · `CODE_UNKNOWN`(-1) |
+| 실패 코드 상수 | `TnkPlacementView.codeLoadError`(-3, iOS SDK 1.0.11 이상), `-2`·`-1` 은 숫자 사용 | `TnkPlacementView.CODE_TIMEOUT`(-2) · `CODE_UNKNOWN`(-1) · `CODE_LOAD_ERROR`(-3, Android SDK 1.0.21 이상) |
 | 읽기 전용 속성 | `placementId` · `pubInfo` · `adList` · `contentHeight` | `placementId` · `pubInfo` · `adList` |
 | 에뮬레이터·가상 기기 | 이 차단 없음 | 지면이 표시되지 않고 `onFailed` 로 끝남 |
 | 정리 | 뷰가 해제될 때 자동. 먼저 정리하려면 `cleanup()` 호출 | 화면 생명주기에 따라 자동 (공개 정리 함수 없음) |

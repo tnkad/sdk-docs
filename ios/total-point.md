@@ -99,7 +99,7 @@ sdk.getProductTotalPoint { info in
 | `adCount` | `Int` | 적립 가능 광고 수. 없으면 `0` |
 | `isSuccess` | `Bool` | 서버가 성공으로 응답했는지. `retCode` 가 `0` 이면 `true` |
 | `retCode` | `Int` | 응답 코드. `0` 이면 성공, 응답 코드가 없으면 `-1`, 개인정보 동의 전이라 서버를 호출하지 않았으면 `-3` (`TotalPointInfo.retCodePrivacyNotAgreed`, SDK 1.0.9 이상) |
-| `retMessage` | `String?` | 실패 메시지. 없으면 `nil`. 동의 전에는 "개인정보 수집 동의 전에는 적립 가능 포인트를 조회하지 않습니다." |
+| `retMessage` | `String?` | 실패 메시지. 없으면 `nil`. 동의 전에는 "개인정보 수집 동의 전에는 적립 가능 포인트를 조회하지 않습니다." (iOS SDK 1.0.13 이상은 기기 언어에 따라 한국어·영어·일본어) |
 
 > 이 값은 **광고 참여로 받을 수 있는 포인트의 총합**입니다.
 > 사용자가 이미 적립한 **잔액**과는 다른 개념입니다. 잔액은 개발사 포인트 시스템이
@@ -121,7 +121,7 @@ SDK 1.0.9 이상에서는 개인정보 수집 동의 전에 세 함수를 호출
 |---|---|
 | `isSuccess` | `false` |
 | `retCode` | `-3` — 상수 `TotalPointInfo.retCodePrivacyNotAgreed` |
-| `retMessage` | 개인정보 수집 동의 전에는 적립 가능 포인트를 조회하지 않습니다. |
+| `retMessage` | 개인정보 수집 동의 전에는 적립 가능 포인트를 조회하지 않습니다. (iOS SDK 1.0.13 이상은 기기 언어에 따라 한국어·영어·일본어) |
 | `pointAmount` · `adCount` | `0` |
 
 - **동의로 보는 경우:** 앱이 `setAgreePrivacy(true)` 를 호출했거나, 사용자가 오퍼월 안의 개인정보 수집 동의 팝업에서 동의한 경우입니다. 현재 상태는 `isAgreePrivacy()` 로 읽습니다 ([7. 개인정보 설정](privacy.md)).
